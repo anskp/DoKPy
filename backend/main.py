@@ -26,8 +26,8 @@ def generate(prompt: str = Body(..., embed=True)):
     for section in data.get("sections", []):
         diagram_code = section.get("diagram_mermaid", "")
         if diagram_code:
-            # Render the Mermaid diagram
-            diagram_filename = f"generated/{hash(diagram_code)}.svg"
+            # Render the Mermaid diagram (as PNG for PDF compatibility)
+            diagram_filename = f"generated/{hash(diagram_code)}.png"
             diagram_path = render_mermaid(diagram_code, diagram_filename)
             if diagram_path:
                 section["diagram"] = diagram_filename
