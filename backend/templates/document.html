@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        
+        h1 {
+            color: #111827;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            margin-top: 30px;
+            color: #374151;
+        }
+        
+        .diagram {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .diagram img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #e5e7eb;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        .section-content {
+            background-color: #f9fafb;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    
+    {% for section in sections %}
+        <h2>{{ section.heading }}</h2>
+        <div class="section-content">
+            <p>{{ section.content }}</p>
+            
+            {% if section.diagram_mermaid %}
+                <div class="diagram">
+                    <p><strong>Diagram:</strong></p>
+                    <!-- Diagram would be inserted here -->
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+</body>
+</html>
